@@ -35,7 +35,7 @@ namespace LakossagNyilvantartas
 
             DateTime alapDatum = (viszonyitasiDatum ?? DateTime.Today).Date;
 
-            if (Lakosok.Any(x => !x.Torolt && x.SzuletesiDatum.Date > alapDatum))
+            if (Lakosok.Any(x => x != null && !x.Torolt && x.SzuletesiDatum.Date > alapDatum))
             {
                 Console.WriteLine("Figyelmeztetés: található olyan lakos, akinek a születési dátuma a viszonyítási dátum után van.");
             }
@@ -43,7 +43,7 @@ namespace LakossagNyilvantartas
             List<Szemely> talalatok = Lakosok
                 .Where(x =>
                 {
-                    if (x.Torolt || x.SzuletesiDatum.Date > alapDatum)
+                    if (x == null || x.Torolt || x.SzuletesiDatum.Date > alapDatum)
                         return false;
 
                     int eletkor = EletkorSzamitas(x.SzuletesiDatum, alapDatum);
@@ -108,8 +108,8 @@ namespace LakossagNyilvantartas
             foreach (var lakos in talalatok)
             {
                 int kor = EletkorSzamitas(lakos.SzuletesiDatum, alapDatum);
-                string telepulesNev = lakos.Lakhely != null ? lakos.Lakhely.Nev : "Ismeretlen település";
-                string azonosito = lakos.Azonosito != null ? lakos.Azonosito.Ertek.ToString() : "N/A";
+                string telepulesNev = lakos.Lakhely?.Nev ?? "Ismeretlen település";
+                string azonosito = lakos.Azonosito?.Ertek?.ToString() ?? "N/A";
                 Console.WriteLine("- " + lakos.VezetekNev + " " + lakos.KeresztNev + " (" + kor + " év, Azonosító: " + azonosito + ") | " + telepulesNev);
             }
         }
