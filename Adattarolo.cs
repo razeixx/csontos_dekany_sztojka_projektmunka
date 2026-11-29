@@ -39,6 +39,9 @@ namespace LakossagNyilvantartas
 
             int hibak = 0;
 
+            // Már látott azonosítók (egyediség ellenőrzéséhez)
+            var azonositok = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
             for (int i = 0; i < sorok.Length; i++)
             {
                 if (sorok[i].Trim() == "" || sorok[i].StartsWith("#"))
@@ -49,6 +52,11 @@ namespace LakossagNyilvantartas
                 if (lakos == null)
                 {
                     Console.WriteLine("Hibás adat a(z) " + (i + 1) + ". sorban, kihagyva.");
+                    hibak++;
+                }
+                else if (!azonositok.Add(lakos.Azonosito.Ertek.ToString()))
+                {
+                    Console.WriteLine("Duplikált azonosító a(z) " + (i + 1) + ". sorban, kihagyva.");
                     hibak++;
                 }
                 else
@@ -79,6 +87,10 @@ namespace LakossagNyilvantartas
             {
                 Uzenet("Az adatfájl üres, nincs betölthető lakos.");
             }
+            else
+            {
+                Console.WriteLine("Betöltve: " + lakosok.Count + " lakos.");
+            }
 
             return lakosok;
         }
@@ -87,22 +99,44 @@ namespace LakossagNyilvantartas
         public static void Mentes(List<Szemely> lakosok)
         {
             if (!menthet)
+            {
+                Console.WriteLine("A mentés ki van kapcsolva, mert a betöltés hibás volt.");
                 return;
+            }
+
+            if (lakosok == null)
+            {
+                Console.WriteLine("A mentés nem sikerült: nincs mentendő lista.");
+                return;
+            }
+
+            string ideiglenes = Fajl + ".tmp";
 
             try
             {
-                File.WriteAllLines(Fajl, lakosok.Select(l => string.Join(";",
-                    l.Azonosito?.Ertek,
-                    l.VezetekNev,
-                    l.KeresztNev,
-                    l.SzuletesiDatum.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                    l.Nem,
-                    l.Torolt,
-                    l.Lakhely?.Nev,
-                    l.Lakhely?.Iranyitoszam,
-                    l.Lakhely?.Tipus,
-                    l.Lakhely?.Megye?.Nev,
-                    l.Lakhely?.Regio?.Nev)));
+                // Először felépítjük az összes sort, így hiba esetén az eredeti fájl nem sérül
+                List<string> sorok = lakosok
+                    .Where(l => l != null)
+                    .Select(l => string.Join(";",
+                        l.Azonosito?.Ertek,
+                        l.VezetekNev,
+                        l.KeresztNev,
+                        l.SzuletesiDatum.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                        l.Nem,
+                        l.Torolt,
+                        l.Lakhely?.Nev,
+                        l.Lakhely?.Iranyitoszam,
+                        l.Lakhely?.Tipus,
+                        l.Lakhely?.Megye?.Nev,
+                        l.Lakhely?.Regio?.Nev))
+                    .ToList();
+
+                // Ideiglenes fájlba írunk, és csak sikeres írás után cseréljük az eredetit
+                File.WriteAllLines(ideiglenes, sorok);
+                File.Copy(ideiglenes, Fajl, true);
+                File.Delete(ideiglenes);
+
+                Console.WriteLine("Mentve: " + sorok.Count + " lakos.");
             }
             catch (Exception ex)
             {
@@ -123,6 +157,7 @@ namespace LakossagNyilvantartas
                 m[0] == "" || m[1] == "" || m[2] == "" ||
                 !DateTime.TryParseExact(m[3], "yyyy-MM-dd", CultureInfo.InvariantCulture,
                                         DateTimeStyles.None, out datum) ||
+                datum.Date > DateTime.Today ||
                 !bool.TryParse(m[5], out torolt) ||
                 (m[6] != "" && !Enum.TryParse(m[8], out tipus)))
             {
