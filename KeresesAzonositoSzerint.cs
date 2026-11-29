@@ -10,13 +10,21 @@ namespace LakossagNyilvantartas
 
         public KeresesAzonositoSzerint(List<Szemely> lakosok)
         {
-            Lakosok = lakosok;
+            Lakosok = lakosok ?? new List<Szemely>();
         }
 
         public Szemely Kereses(string azonosito)
         {
+            if (string.IsNullOrWhiteSpace(azonosito))
+            {
+                Console.WriteLine("Nem adtál meg azonosítót!");
+                return null;
+            }
+
             Szemely talalat = Lakosok.FirstOrDefault(
-                x => x.Azonosito.Ertek == azonosito && !x.Torolt
+                x => x != null && !x.Torolt && x.Azonosito != null &&
+                     string.Equals(x.Azonosito.Ertek?.ToString(), azonosito.Trim(),
+                                   StringComparison.OrdinalIgnoreCase)
             );
 
             if (talalat != null)
