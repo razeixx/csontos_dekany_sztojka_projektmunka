@@ -10,16 +10,23 @@ namespace LakossagNyilvantartas
 
         public KeresesNevSzerint(List<Szemely> lakosok)
         {
-            Lakosok = lakosok;
+            Lakosok = lakosok ?? new List<Szemely>();
         }
 
         public List<Szemely> Kereses(string keresettNev)
         {
+            if (string.IsNullOrWhiteSpace(keresettNev))
+            {
+                Console.WriteLine("Nem adtál meg nevet!");
+                return new List<Szemely>();
+            }
+
+            string kereses = keresettNev.Trim();
+
             List<Szemely> talalatok = Lakosok.Where(
-                x => !x.Torolt &&
-                     ($"{x.VezetekNev} {x.KeresztNev}".ToLower().Contains(keresettNev.ToLower()) ||
-                      x.VezetekNev.ToLower() == keresettNev.ToLower() ||
-                      x.KeresztNev.ToLower() == keresettNev.ToLower())
+                x => x != null && !x.Torolt &&
+                     $"{x.VezetekNev} {x.KeresztNev}".IndexOf(kereses,
+                         StringComparison.OrdinalIgnoreCase) >= 0
             ).ToList();
 
             if (talalatok.Count > 0)
@@ -27,7 +34,7 @@ namespace LakossagNyilvantartas
                 Console.WriteLine($"Találatok száma ({keresettNev}): {talalatok.Count} fő");
                 foreach (var lakos in talalatok)
                 {
-                    Console.WriteLine($"- {lakos.VezetekNev} {lakos.KeresztNev} (Azonosító: {lakos.Azonosito.Ertek})");
+                    Console.WriteLine($"- {lakos.VezetekNev} {lakos.KeresztNev} (Azonosító: {lakos.Azonosito?.Ertek})");
                 }
             }
             else
