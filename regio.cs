@@ -10,6 +10,7 @@ namespace LakossagNyilvantartas
         public Regio(string nev)
         {
             Nev = nev;
+            Megyek = new List<Megye>();
         }
     }
 }
