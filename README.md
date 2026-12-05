@@ -180,30 +180,34 @@ A közös fejlesztéshez a Git és a GitHub használható. Javasolt munkafolyama
 
 
 | Fejlesztő | Feladat |
-|---|---|
 | Csontos Fanni - GitHub menedzser | 
-[1. mérföldkő:GitHub repositoryt, C# projektet, branch-stratégiát,
-2. mérföldkő:Regio osztályt, az osztályok közötti kapcsolatokat. 3. mérföldkő:települések kezelését, alapvető adatellenőrzést. 
-4. mérföldkő:életkor szerinti szűrést, legalább 4-féle rendezést. 5. mérföldkő: települési lakosságszámítást, megyei lakosságszámítást, 
-6. mérföldkő:adatok betöltését, adatok mentését,
-7. mérföldkő:keresést, szűrést ,rendezést ,statisztikákat
-8. mérföldkő:a végleges GitHub repositoryt, a projektbemutatót.] |
+[**1. mérföldkő:**GitHub repositoryt, C# projektet, branch-stratégiát,
+**2. mérföldkő:**Regio osztályt, az osztályok közötti kapcsolatokat. 
+**3. mérföldkő:**települések kezelését, alapvető adatellenőrzést. 
+**4. mérföldkő:**életkor szerinti szűrést, legalább 4-féle rendezést. 
+**5. mérföldkő:** települési lakosságszámítást, megyei lakosságszámítást, 
+**6. mérföldkő:**adatok betöltését, adatok mentését,
+**7. mérföldkő:**keresést, szűrést ,rendezést ,statisztikákat
+**8. mérföldkő:**a végleges GitHub repositoryt, a projektbemutatót.] |
 
 | Sztojka Gergő - Rendszertervező | 
-[1. mérföldkő:követelménylistát, kezdeti osztálytervet, 
-2. mérföldkő:Lakos osztályt, Telepules osztályt. 3. mérföldkő:lakos törlését, lakosok listázását, 
-4. mérföldkő:megye szerinti szűrést, régió szerinti szűrést, 5. mérföldkő:régiós lakosságszámítást, átlagéletkor számítását, 
-6. mérföldkő: TXT vagy más megfelelő formátumú adattárolást,
-7. mérföldkő:fájlbetöltést, fájlmentést, üres adatállományt, hibás adatállományt
-8. mérföldkő:a README.md fájlt, a tesztelési dokumentációt,] |
+[**1. mérföldkő:**követelménylistát, kezdeti osztálytervet, 
+**2. mérföldkő:**Lakos osztályt, Telepules osztályt. 3. mérföldkő:lakos törlését, lakosok listázását, 
+**4. mérföldkő:**megye szerinti szűrést, régió szerinti szűrést,
+**5. mérföldkő:**régiós lakosságszámítást, átlagéletkor számítását, 
+**6. mérföldkő:** TXT vagy más megfelelő formátumú adattárolást,
+**7. mérföldkő:**fájlbetöltést, fájlmentést, üres adatállományt, hibás adatállományt
+**8. mérföldkő:**a README.md fájlt, a tesztelési dokumentációt,] |
 
 | Dékány Milán - Vezető fejlesztő] | 
-[1. mérföldkő:projektleírást, feladatmegosztást, 
-2. mérföldkő: Jaras osztályt, Megye osztályt. 3. mérföldkő:települések kezelését, alapvető adatellenőrzést. 
-4. mérföldkő: név szerinti keresést, azonosító szerinti keresést, település szerinti keresést, 5. mérföldkő:legfiatalabb és legidősebb lakos meghatározását,legalább 10 statisztikát. 
-6. mérföldkő:hibás fájl kezelését, hiányzó fájl kezelését. 
-7. mérföldkő:új lakos felvételét, duplikált azonosítót, nem létező települést, hibás dátumot
-8. mérföldkő:a végleges programot, a teljes dokumentációt,] |
+[**1. mérföldkő:**projektleírást, feladatmegosztást, 
+**2. mérföldkő:** Jaras osztályt, Megye osztályt. 
+**3. mérföldkő:**települések kezelését, alapvető adatellenőrzést. 
+**4. mérföldkő:** név szerinti keresést, azonosító szerinti keresést, település szerinti keresést, 
+**5. mérföldkő:**legfiatalabb és legidősebb lakos meghatározását,legalább 10 statisztikát. 
+**6. mérföldkő:**hibás fájl kezelését, hiányzó fájl kezelését. 
+**7. mérföldkő:**új lakos felvételét, duplikált azonosítót, nem létező települést, hibás dátumot
+**8. mérföldkő:**a végleges programot, a teljes dokumentációt,] |
 
 ## 15. Tesztelési eredmények
 
